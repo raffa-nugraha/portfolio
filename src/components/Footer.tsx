@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowUpRight, Instagram, Mail, Youtube } from 'lucide-react';
 import { SITE_CONTENT } from '../data/projects';
 
 export function Footer() {
@@ -23,10 +23,10 @@ export function Footer() {
           <a
             href={`mailto:${SITE_CONTENT.email}`}
             data-cv-detect="CONTACT_INIT | 1.00"
-            className="brutal-press inline-flex items-center justify-center gap-2.5 bg-mint hover:bg-mint-hover text-ink border-2 border-ink rounded-none px-6 py-4 font-mono text-mono-lg font-bold self-start lg:self-auto"
+            className="brutal-press inline-flex items-center justify-center gap-2.5 bg-mint hover:bg-mint-hover text-ink border-2 border-ink rounded-none px-5 py-3.5 sm:px-6 sm:py-4 font-mono text-mono-md sm:text-mono-lg font-bold self-start lg:self-auto max-w-full"
           >
             <Mail className="w-5 h-5 shrink-0" aria-hidden="true" />
-            <span>{SITE_CONTENT.email}</span>
+            <span className="break-all sm:break-normal">{SITE_CONTENT.email}</span>
           </a>
         </div>
 
@@ -35,25 +35,55 @@ export function Footer() {
             {SITE_CONTENT.copyrightLine}
           </span>
 
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={SITE_CONTENT.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
+              aria-label="Raffa Nugraha — GitHub"
+              title="Raffa Nugraha — GitHub"
+              className="inline-flex items-center gap-1.5 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
 
             <a
               href={SITE_CONTENT.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
+              aria-label="Raffa Nugraha — LinkedIn"
+              title="Raffa Nugraha — LinkedIn"
+              className="inline-flex items-center gap-1.5 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+
+            <a
+              href={SITE_CONTENT.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Raffa Nugraha — YouTube"
+              title="Raffa Nugraha — YouTube"
+              className="inline-flex items-center gap-1.5 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
+            >
+              <Youtube className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>YouTube</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+
+            <a
+              href={SITE_CONTENT.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Raffa Nugraha — Instagram"
+              title="Raffa Nugraha — Instagram"
+              className="inline-flex items-center gap-1.5 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
+            >
+              <Instagram className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Instagram</span>
+              <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </a>
 
             {SITE_CONTENT.resumeAvailable ? (
@@ -64,7 +94,7 @@ export function Footer() {
                 className="inline-flex items-center gap-1 font-mono text-mono-sm font-bold text-ink hover:bg-mint hover:text-ink px-2 py-1 transition-colors duration-120"
               >
                 <span>Resume</span>
-                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             ) : (
               <span

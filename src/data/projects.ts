@@ -103,6 +103,8 @@ export interface SiteContent {
   readonly email: string;
   readonly githubUrl: string;
   readonly linkedinUrl: string;
+  readonly youtubeUrl: string;
+  readonly instagramUrl: string;
   /** Flip to `true` once `public/resume.pdf` is added to enable live Resume links */
   readonly resumeAvailable: boolean;
   readonly resumeUrl: string;
@@ -120,9 +122,11 @@ export const SITE_CONTENT: SiteContent = {
   roleHeadline: 'Machine Learning & Full-Stack AI Engineer.',
   statusBadge: 'OPEN FOR ML / CV INTERNSHIPS',
   bio: 'Engineering real-time computer vision pipelines, applied ML systems, and low-latency inference APIs. Turning raw datasets and research baselines into reliable production software.',
-  email: 'raffa.nugraha@email.com',
+  email: 'raffanugraha1302@gmail.com',
   githubUrl: 'https://github.com/raffa-nugraha',
   linkedinUrl: 'https://www.linkedin.com/in/raffa-nugraha',
+  youtubeUrl: 'https://www.youtube.com/channel/UC_4FyltJH9iZ71eD5Xj-dtA',
+  instagramUrl: 'https://www.instagram.com/raffa_n13/',
   resumeAvailable: false,
   resumeUrl: '/resume.pdf',
   specRevision: 'REV 2026.12',
