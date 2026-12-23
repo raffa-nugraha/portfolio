@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — Refined Tech Neo-Brutalism */
+  --color-canvas: #F6F5F0;
+  --color-grid-line: #D5DBE3;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #ECEAE2;
+  --color-surface-preview: #09090B;
+  --color-on-preview: #F6F5F0;
+  --color-ink: #09090B;
+  --color-ink-muted: #3F3F46;
+  --color-mint: #2DD4BF;
+  --color-mint-hover: #14B8A6;
+  --color-status-online: #10B981;
+
+  /* Fonts */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale (rem + unitless line-height matching Stitch proportions at 16px root) */
+  --text-display-xl: 4rem;
+  --text-display-xl--line-height: 1.0625;
+  --text-display-xl--letter-spacing: -0.03125em;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-xl-mobile: 2.25rem;
+  --text-display-xl-mobile--line-height: 1.1;
+  --text-display-xl-mobile--letter-spacing: -0.03em;
+  --text-display-xl-mobile--font-weight: 700;
+
+  --text-display-lg: 2.75rem;
+  --text-display-lg--line-height: 1.091;
+  --text-display-lg--letter-spacing: -0.034em;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 1.75rem;
+  --text-display-lg-mobile--line-height: 1.143;
+  --text-display-lg-mobile--letter-spacing: -0.027em;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 2rem;
+  --text-headline-lg--line-height: 1.1875;
+  --text-headline-lg--letter-spacing: -0.023em;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.5rem;
+  --text-headline-md--line-height: 1.25;
+  --text-headline-md--letter-spacing: -0.021em;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.333;
+  --text-headline-sm--letter-spacing: -0.014em;
+  --text-headline-sm--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.556;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.429;
+  --text-body-sm--font-weight: 400;
+
+  --text-mono-lg: 1rem;
+  --text-mono-lg--line-height: 1.375;
+  --text-mono-lg--letter-spacing: 0.0156em;
+  --text-mono-lg--font-weight: 700;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.385;
+  --text-mono-md--letter-spacing: 0.019em;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1.333;
+  --text-mono-sm--letter-spacing: 0.0625em;
+  --text-mono-sm--font-weight: 600;
+
+  /* Hard Brutalist Shadows */
+  --shadow-brutal: 4px 4px 0 #09090B;
+  --shadow-brutal-sm: 2px 2px 0 #09090B;
+  --shadow-brutal-lg: 6px 6px 0 #09090B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* 24px technical grid on #F6F5F0 canvas (matching Stitch) */
+.tech-grid-canvas {
+  background-color: #F6F5F0;
+  background-image:
+    radial-gradient(#09090B 0.65px, transparent 0.65px),
+    linear-gradient(to right, #D5DBE3 1px, transparent 1px),
+    linear-gradient(to bottom, #D5DBE3 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+
+/* Dark 24px technical grid for BootPreloader jet-black shutter panels */
+.dark-tech-grid {
+  background-color: #09090B;
+  background-image:
+    radial-gradient(rgba(45, 212, 191, 0.2) 0.75px, transparent 0.75px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0;
+}
+
+/* Accessible skip link */
+.skip-link:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background-color: var(--color-mint);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 #09090B;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+/* Tactile press hover for primary buttons & interactive cards */
+.brutal-press {
+  box-shadow: 4px 4px 0 #09090B;
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.brutal-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #09090B;
+}
+
+.brutal-press:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #09090B;
+}
+
+.brutal-card-press {
+  box-shadow: 4px 4px 0 #09090B;
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+
+.brutal-card-press:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #09090B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutal-press:hover,
+  .brutal-press:active,
+  .brutal-card-press:hover {
+    transform: none;
+  }
+}
+
+/* Status online dot subtle pulse — opt in only when motion is allowed */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  50% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+.status-dot {
+  background-color: var(--color-status-online);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot-pulse {
+    animation: status-pulse 2.2s ease-in-out infinite;
+  }
+}
+
+/* Marquee track layout — horizontal loop & scroll velocity handled purely by GSAP */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Balanced tag wrap progressive enhancement */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+}

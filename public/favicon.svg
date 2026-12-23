@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="RN Monogram">
+  <!-- Jet-black Neo-Brutalist square canvas -->
+  <rect width="64" height="64" fill="#09090B" />
+  <!-- Crisp Mint perimeter frame -->
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#2DD4BF" stroke-width="2.5" />
+  <!-- Bold geometric R -->
+  <path
+    fill="#2DD4BF"
+    fill-rule="evenodd"
+    d="M11 17h14.5c2.5 0 4.5 2 4.5 4.5v8c0 2.1-1.4 3.9-3.4 4.4L30.8 47h-6.1l-3.8-12.5H16.5V47H11V17zm5.5 5.2v7.1h7.6c.5 0 .9-.4.9-.9v-5.3c0-.5-.4-.9-.9-.9h-7.6z"
+  />
+  <!-- Bold geometric N -->
+  <path
+    fill="#2DD4BF"
+    d="M34 17h5.4l8.1 17.6V17H53v30h-5.3l-8.2-17.8V47H34V17z"
+  />
+</svg>
