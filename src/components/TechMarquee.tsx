@@ -159,7 +159,7 @@ export function TechMarquee() {
     <section
       ref={sectionRef}
       aria-label="Core technology stack"
-      className="relative w-full bg-surface border-y-2 border-ink overflow-hidden"
+      className="relative w-full bg-surface border-y-2 border-border overflow-hidden"
     >
       <div className="flex items-center">
         <div
@@ -202,7 +202,7 @@ export function TechMarquee() {
           type="button"
           onClick={handleTogglePause}
           aria-label={paused ? 'Resume technology marquee' : 'Pause technology marquee'}
-          className="shrink-0 bg-surface-muted hover:bg-mint text-ink border-l-2 border-ink px-3 py-3 font-mono text-mono-sm font-bold inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 transition-colors duration-120"
+          className="shrink-0 bg-surface-muted hover:bg-mint text-ink hover:text-on-mint border-l-2 border-border px-3 py-3 font-mono text-mono-sm font-bold inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 transition-colors duration-120"
         >
           {paused ? (
             <>

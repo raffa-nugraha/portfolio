@@ -1,15 +1,31 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F6F5F0" />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          if (window.localStorage.getItem('raffa_theme') === 'dark') {
+            theme = 'dark';
+          }
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme;
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', theme);
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', theme === 'dark' ? '#09090B' : '#F6F5F0');
+      })();
+    </script>
     <title>Raffa Nugraha — Machine Learning &amp; Full-Stack AI Engineer</title>
     <meta
       name="description"
       content="Raffa Nugraha — Machine Learning & Full-Stack AI Engineer building zero-shot computer vision pipelines, applied NLP triage systems, day/night traffic analytics, and client-side data tools."
     />
     <meta name="author" content="Raffa Nugraha" />
-    <meta name="theme-color" content="#09090B" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -47,7 +63,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="tech-grid-canvas text-ink font-body antialiased selection:bg-mint selection:text-ink">
+  <body class="tech-grid-canvas text-ink font-body antialiased selection:bg-mint selection:text-on-mint">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

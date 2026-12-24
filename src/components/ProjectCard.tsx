@@ -20,19 +20,19 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
   return (
     <article
       data-cv-detect={project.cvLabel}
-      className="relative brutal-card-press bg-surface text-ink border-2 border-ink rounded-none flex flex-col overflow-hidden"
+      className="relative brutal-card-press bg-surface text-ink border-2 border-border rounded-none flex flex-col overflow-hidden"
     >
-      {/* Crisp dim overlay driven by GSAP ScrollTrigger as the next deck card stacks over */}
+      {/* Crisp dark dim overlay driven by GSAP ScrollTrigger as the next deck card stacks over */}
       <div
         data-deck-dim
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 bg-ink opacity-0"
+        className="pointer-events-none absolute inset-0 z-20 bg-[#000000] opacity-0"
       />
 
       {/* Top Blueprint Index Strip (peeks above stacked cards on desktop) */}
-      <div className="bg-surface-muted border-b-2 border-ink px-4 lg:px-6 py-2.5 flex items-center justify-between gap-4">
+      <div className="bg-surface-muted border-b-2 border-border px-4 lg:px-6 py-2.5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="bg-ink text-mint font-mono text-mono-sm font-bold px-2.5 py-0.5 tabular-nums shrink-0">
+          <span className="bg-[#09090B] text-mint border border-border-tag font-mono text-mono-sm font-bold px-2.5 py-0.5 tabular-nums shrink-0">
             {indexLabel}
           </span>
           <span className="font-mono text-mono-sm text-ink font-bold uppercase truncate">
@@ -50,7 +50,7 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
         <Link
           to={detailPath}
           aria-label={`Open ${project.title} case study`}
-          className="relative flex items-center justify-center aspect-video lg:aspect-auto lg:min-h-[380px] bg-surface-preview text-on-preview border-b-2 lg:border-b-0 lg:border-r-2 border-ink overflow-hidden focus-visible:outline-offset-[-4px]"
+          className="relative flex items-center justify-center aspect-video lg:aspect-auto lg:min-h-[380px] bg-surface-preview text-on-preview border-b-2 lg:border-b-0 lg:border-r-2 border-border overflow-hidden focus-visible:outline-offset-[-4px]"
         >
           {showScreenshot && project.media.cardImageSrc ? (
             <div className="aspect-video w-full h-full overflow-hidden">
@@ -66,11 +66,11 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
             </div>
           ) : (
             <div className="w-full h-full p-5 lg:p-6 flex flex-col justify-between gap-4">
-              <div className="flex items-center justify-between gap-2 border-b border-ink-muted pb-2.5">
+              <div className="flex items-center justify-between gap-2 border-b border-[#3F3F46] pb-2.5">
                 <span className="font-mono text-mono-sm text-on-preview truncate">
                   {project.media.cardHeaderLeft}
                 </span>
-                <span className="font-mono text-mono-sm bg-mint text-ink px-2 py-0.5 font-bold shrink-0">
+                <span className="font-mono text-mono-sm bg-mint text-on-mint px-2 py-0.5 font-bold shrink-0">
                   {project.media.cardHeaderBadge}
                 </span>
               </div>
@@ -83,7 +83,7 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-2 border-t border-ink-muted pt-2.5 font-mono text-mono-sm text-on-preview tabular-nums">
+              <div className="flex items-center justify-between gap-2 border-t border-[#3F3F46] pt-2.5 font-mono text-mono-sm text-on-preview tabular-nums">
                 <span className="truncate">{project.media.cardFooterLeft}</span>
                 <span className="shrink-0">{project.media.cardFooterRight}</span>
               </div>
@@ -112,8 +112,8 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
               {project.shortDescription}
             </p>
 
-            {/* Mint-highlighted KPI Metrics Strip */}
-            <div className="bg-mint text-ink border-2 border-ink px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            {/* Mint-highlighted KPI Metrics Strip — always jet-black text on Mint */}
+            <div className="bg-mint text-on-mint border-2 border-border px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
               <span className="font-mono text-mono-sm font-bold uppercase">
                 {project.cardKpiLabel}
               </span>
@@ -132,7 +132,7 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
               {project.techStack.slice(0, 6).map((tech) => (
                 <li
                   key={tech}
-                  className="border border-ink bg-surface px-2.5 py-1 font-mono text-mono-sm text-ink"
+                  className="border border-border-tag bg-surface-muted px-2.5 py-1 font-mono text-mono-sm text-ink"
                 >
                   {tech}
                 </li>
@@ -140,11 +140,11 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
             </ul>
           </div>
 
-          <footer className="pt-4 border-t border-grid-line flex flex-wrap items-center justify-between gap-4">
+          <footer className="pt-4 border-t border-border-subtle flex flex-wrap items-center justify-between gap-4">
             <Link
               to={detailPath}
               aria-label={`Case Study for ${project.title}`}
-              className="brutal-press inline-flex items-center gap-2 bg-mint hover:bg-mint-hover text-ink border-2 border-ink px-4 py-2 font-mono text-mono-md font-bold"
+              className="brutal-press-mint inline-flex items-center gap-2 bg-mint hover:bg-mint-hover text-on-mint border-2 border-border px-4 py-2 font-mono text-mono-md font-bold"
             >
               <span>Case Study</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -155,7 +155,7 @@ export function ProjectCard({ project, index, total }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${project.title} source on GitHub`}
-              className="inline-flex items-center gap-1.5 font-mono text-mono-md font-bold text-ink hover:bg-surface-muted border border-ink px-3 py-2 transition-colors duration-120"
+              className="inline-flex items-center gap-1.5 font-mono text-mono-md font-bold text-ink hover:bg-surface-muted border border-border-tag px-3 py-2 transition-colors duration-120"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

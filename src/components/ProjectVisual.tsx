@@ -81,15 +81,15 @@ export function ProjectVisual({
         role="img"
         aria-label={alt}
       >
-        <div className="border border-ink-muted px-3 py-2 flex items-center justify-between gap-2">
+        <div className="border border-[#3F3F46] px-3 py-2 flex items-center justify-between gap-2">
           <span className="font-mono text-mono-sm text-on-preview truncate">
             #TKT-4092 · PAYMENT API TIMEOUT
           </span>
-          <span className="font-mono text-mono-sm bg-mint text-ink px-2 py-0.5 font-bold tabular-nums shrink-0">
+          <span className="font-mono text-mono-sm bg-mint text-on-mint px-2 py-0.5 font-bold tabular-nums shrink-0">
             P1 · 0.96
           </span>
         </div>
-        <div className="border border-ink-muted px-3 py-2 flex items-center justify-between gap-2">
+        <div className="border border-[#3F3F46] px-3 py-2 flex items-center justify-between gap-2">
           <span className="font-mono text-mono-sm text-on-preview truncate">
             #TKT-4093 · SSO TOKEN EXPIRY
           </span>
@@ -98,11 +98,11 @@ export function ProjectVisual({
           </span>
         </div>
         {isDetail && (
-          <div className="border border-ink-muted px-3 py-2 flex items-center justify-between gap-2">
+          <div className="border border-[#3F3F46] px-3 py-2 flex items-center justify-between gap-2">
             <span className="font-mono text-mono-sm text-on-preview truncate">
               #TKT-4094 · EXPORT CSV COLUMN ORDER
             </span>
-            <span className="font-mono text-mono-sm border border-ink-muted text-grid-line px-2 py-0.5 tabular-nums shrink-0">
+            <span className="font-mono text-mono-sm border border-[#3F3F46] text-[#D5DBE3] px-2 py-0.5 tabular-nums shrink-0">
               P3 · 0.91
             </span>
           </div>

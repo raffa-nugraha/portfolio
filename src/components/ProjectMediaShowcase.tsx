@@ -26,9 +26,9 @@ export function ProjectMediaShowcase({ project }: ProjectMediaShowcaseProps) {
       aria-label={`${project.title} media showcase`}
       className="scroll-mt-24"
     >
-      <figure className="bg-surface-preview text-on-preview border-2 border-ink shadow-[6px_6px_0_#09090B] flex flex-col m-0">
+      <figure className="bg-surface-preview text-on-preview border-2 border-border shadow-brutal-lg flex flex-col m-0">
         {/* Technical frame header */}
-        <figcaption className="bg-surface-muted text-ink border-b-2 border-ink px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <figcaption className="bg-surface-muted text-ink border-b-2 border-border px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 font-mono text-mono-sm uppercase">
             {hasVideo ? (
               <Film className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -37,7 +37,7 @@ export function ProjectMediaShowcase({ project }: ProjectMediaShowcaseProps) {
             )}
             <span>{project.media.label}</span>
           </span>
-          <span className="font-mono text-mono-sm bg-mint text-ink border border-ink px-2 py-0.5 uppercase font-bold">
+          <span className="font-mono text-mono-sm bg-mint text-on-mint border border-[#09090B] px-2 py-0.5 uppercase font-bold">
             {statusLabel}
           </span>
         </figcaption>
@@ -73,11 +73,11 @@ export function ProjectMediaShowcase({ project }: ProjectMediaShowcaseProps) {
           ) : (
             <div className="w-full h-full p-4 md:p-8 flex flex-col justify-between gap-4">
               {/* Top HUD */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-muted pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#3F3F46] pb-3">
                 <span className="font-mono text-mono-sm text-on-preview">
                   {project.media.detailHudLeft}
                 </span>
-                <span className="font-mono text-mono-sm bg-mint text-ink px-3 py-1 font-bold tabular-nums">
+                <span className="font-mono text-mono-sm bg-mint text-on-mint px-3 py-1 font-bold tabular-nums">
                   {project.media.detailHudRight}
                 </span>
               </div>
@@ -92,7 +92,7 @@ export function ProjectMediaShowcase({ project }: ProjectMediaShowcaseProps) {
               </div>
 
               {/* Bottom Media Placeholder Bar */}
-              <div className="border-t border-ink-muted pt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-mono-sm text-on-preview">
+              <div className="border-t border-[#3F3F46] pt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-mono-sm text-on-preview">
                 <span>16:9 MEDIA SLOT READY · SUPPORTS MP4/WEBM OR SCREENSHOT</span>
                 <span className="text-mint tabular-nums">
                   src/data/projects.ts

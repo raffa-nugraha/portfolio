@@ -1,15 +1,63 @@
 @import "tailwindcss";
 
-@theme {
-  /* Palette — Refined Tech Neo-Brutalism */
-  --color-canvas: #F6F5F0;
-  --color-grid-line: #D5DBE3;
-  --color-surface: #FFFFFF;
-  --color-surface-muted: #ECEAE2;
-  --color-surface-preview: #09090B;
-  --color-on-preview: #F6F5F0;
-  --color-ink: #09090B;
-  --color-ink-muted: #3F3F46;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --theme-canvas: #F6F5F0;
+  --theme-grid-line: #D5DBE3;
+  --theme-grid-dot: #09090B;
+  --theme-surface: #FFFFFF;
+  --theme-surface-muted: #ECEAE2;
+  --theme-surface-preview: #09090B;
+  --theme-on-preview: #F6F5F0;
+  --theme-ink: #09090B;
+  --theme-ink-muted: #3F3F46;
+  --theme-on-mint: #09090B;
+  --theme-border: #09090B;
+  --theme-border-tag: #09090B;
+  --theme-border-subtle: #D5DBE3;
+  --theme-shadow: #09090B;
+  --theme-shadow-mint: #09090B;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-canvas: #09090B;
+  --theme-grid-line: #1D2028;
+  --theme-grid-dot: rgba(228, 228, 231, 0.22);
+  --theme-surface: #141418;
+  --theme-surface-muted: #1D1D23;
+  --theme-surface-preview: #09090B;
+  --theme-on-preview: #F6F5F0;
+  --theme-ink: #F6F5F0;
+  --theme-ink-muted: #A1A1AA;
+  --theme-on-mint: #09090B;
+  --theme-border: #E4E4E7;
+  --theme-border-tag: #3F3F46;
+  --theme-border-subtle: #27272A;
+  --theme-shadow: #2DD4BF;
+  --theme-shadow-mint: #F6F5F0;
+}
+
+/* Keep untouched BootPreloader Mint badges crisp jet-black even in dark mode */
+[data-theme="dark"] [aria-label="Initializing portfolio interface"] {
+  --theme-ink: #09090B;
+}
+
+@theme inline {
+  /* Palette — Theme-Aware Refined Tech Neo-Brutalism */
+  --color-canvas: var(--theme-canvas);
+  --color-grid-line: var(--theme-grid-line);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-surface-preview: var(--theme-surface-preview);
+  --color-on-preview: var(--theme-on-preview);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-on-mint: var(--theme-on-mint);
+  --color-border: var(--theme-border);
+  --color-border-tag: var(--theme-border-tag);
+  --color-border-subtle: var(--theme-border-subtle);
   --color-mint: #2DD4BF;
   --color-mint-hover: #14B8A6;
   --color-status-online: #10B981;
@@ -83,10 +131,10 @@
   --text-mono-sm--letter-spacing: 0.0625em;
   --text-mono-sm--font-weight: 600;
 
-  /* Hard Brutalist Shadows */
-  --shadow-brutal: 4px 4px 0 #09090B;
-  --shadow-brutal-sm: 2px 2px 0 #09090B;
-  --shadow-brutal-lg: 6px 6px 0 #09090B;
+  /* Theme-Aware Hard Brutalist Shadows */
+  --shadow-brutal: 4px 4px 0 var(--theme-shadow);
+  --shadow-brutal-sm: 2px 2px 0 var(--theme-shadow);
+  --shadow-brutal-lg: 6px 6px 0 var(--theme-shadow);
 }
 
 @layer base {
@@ -104,8 +152,8 @@
 
   body {
     margin: 0;
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
     font-family: var(--font-body);
     line-height: 1.5;
     overflow-x: clip;
@@ -116,18 +164,43 @@
   }
 
   :where(a:any-link, button):focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 2px solid var(--theme-border);
     outline-offset: 2px;
   }
 }
 
-/* 24px technical grid on #F6F5F0 canvas (matching Stitch) */
+/* Crisp 150ms theme swap transitions — strictly non-transform so GSAP/ScrollTrigger never conflict */
+html[data-theme-transitioning],
+html[data-theme-transitioning] body,
+html[data-theme-transitioning] header,
+html[data-theme-transitioning] footer,
+html[data-theme-transitioning] aside,
+html[data-theme-transitioning] article,
+html[data-theme-transitioning] section,
+html[data-theme-transitioning] figure,
+html[data-theme-transitioning] figcaption,
+html[data-theme-transitioning] a,
+html[data-theme-transitioning] button,
+html[data-theme-transitioning] li {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-transitioning],
+  html[data-theme-transitioning] * {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* 24px technical grid adapting cleanly between light (#F6F5F0/#D5DBE3) and dark (#09090B/#1D2028) */
 .tech-grid-canvas {
-  background-color: #F6F5F0;
+  background-color: var(--theme-canvas);
   background-image:
-    radial-gradient(#09090B 0.65px, transparent 0.65px),
-    linear-gradient(to right, #D5DBE3 1px, transparent 1px),
-    linear-gradient(to bottom, #D5DBE3 1px, transparent 1px);
+    radial-gradient(var(--theme-grid-dot) 0.65px, transparent 0.65px),
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: 0 0;
 }
@@ -161,38 +234,60 @@
   top: 0.75rem;
   left: 0.75rem;
   z-index: 100;
-  background-color: var(--color-mint);
-  color: var(--color-ink);
-  border: 2px solid var(--color-ink);
-  box-shadow: 4px 4px 0 #09090B;
+  background-color: #2DD4BF;
+  color: #09090B;
+  border: 2px solid var(--theme-border);
+  box-shadow: 4px 4px 0 var(--theme-shadow-mint);
   padding: 0.5rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
-/* Tactile press hover for primary buttons & interactive cards */
+/* Tactile press hover for secondary/neutral buttons */
 .brutal-press {
-  box-shadow: 4px 4px 0 #09090B;
+  box-shadow: 4px 4px 0 var(--theme-shadow);
   transition:
     transform 100ms ease-out,
     box-shadow 100ms ease-out,
     background-color 120ms cubic-bezier(0.2, 0, 0, 1),
-    color 120ms cubic-bezier(0.2, 0, 0, 1);
+    color 120ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .brutal-press:hover {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #09090B;
+  box-shadow: 2px 2px 0 var(--theme-shadow);
 }
 
 .brutal-press:active {
   transform: translate(4px, 4px);
-  box-shadow: 0 0 0 #09090B;
+  box-shadow: 0 0 0 var(--theme-shadow);
+}
+
+/* Tactile press hover for primary Mint buttons (crisp off-white shadow in dark mode) */
+.brutal-press-mint {
+  box-shadow: 4px 4px 0 var(--theme-shadow-mint);
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+    color 120ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.brutal-press-mint:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--theme-shadow-mint);
+}
+
+.brutal-press-mint:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--theme-shadow-mint);
 }
 
 .brutal-card-press {
-  box-shadow: 4px 4px 0 #09090B;
+  box-shadow: 4px 4px 0 var(--theme-shadow);
   transition:
     transform 120ms ease-out,
     box-shadow 120ms ease-out;
@@ -200,12 +295,14 @@
 
 .brutal-card-press:hover {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 #09090B;
+  box-shadow: 2px 2px 0 var(--theme-shadow);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brutal-press:hover,
   .brutal-press:active,
+  .brutal-press-mint:hover,
+  .brutal-press-mint:active,
   .brutal-card-press:hover {
     transform: none;
   }

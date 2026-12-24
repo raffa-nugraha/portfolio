@@ -379,10 +379,10 @@ export function CVDetectionOverlay() {
           className="fixed top-0 left-0 -ml-[5px] -mt-[5px] w-[10px] h-[10px] border border-mint will-change-transform"
         />
 
-        {/* Edge-aware X/Y coordinate badge (zero CSS transition on transform) */}
+        {/* Edge-aware X/Y coordinate badge (zero CSS transition on transform, crisp in both modes) */}
         <div
           ref={coordBadgeRef}
-          className="fixed top-0 left-0 bg-ink text-mint border border-mint/85 px-1.5 py-1 font-mono text-[11px] leading-none font-bold tracking-wider tabular-nums whitespace-nowrap will-change-transform"
+          className="fixed top-0 left-0 bg-[#09090B] text-mint border border-mint/90 px-1.5 py-1 font-mono text-[11px] leading-none font-bold tracking-wider tabular-nums whitespace-nowrap shadow-[2px_2px_0_rgba(45,212,191,0.35)] will-change-transform"
         >
           <span ref={coordTextRef}>X:0000 Y:0000</span>
         </div>
@@ -394,10 +394,10 @@ export function CVDetectionOverlay() {
           ref={boxRef}
           className="fixed top-0 left-0 opacity-0 border border-dashed border-[#2DD4BF]/45 will-change-transform"
         >
-          {/* YOLO Detection Label Tag */}
+          {/* YOLO Detection Label Tag — always jet-black text on Mint */}
           <div
             ref={labelRef}
-            className="absolute -left-[2px] bottom-[calc(100%+3px)] bg-mint text-ink border border-ink px-2 py-1 font-mono text-[11px] leading-none font-bold uppercase tracking-wide whitespace-nowrap"
+            className="absolute -left-[2px] bottom-[calc(100%+3px)] bg-mint text-on-mint border border-[#09090B] px-2 py-1 font-mono text-[11px] leading-none font-bold uppercase tracking-wide whitespace-nowrap"
           />
 
           {/* 4 Thick (3px) Mint L-Shaped Corner Brackets */}

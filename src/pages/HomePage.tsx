@@ -285,7 +285,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
               <span
                 data-hero-badge
                 role="status"
-                className="inline-flex items-center gap-2.5 bg-surface text-ink border-2 border-ink rounded-none px-3 py-1.5 font-mono text-mono-sm"
+                className="inline-flex items-center gap-2.5 bg-surface text-ink border-2 border-border rounded-none px-3 py-1.5 font-mono text-mono-sm"
               >
                 <span
                   className="w-2.5 h-2.5 status-dot status-dot-pulse shrink-0"
@@ -321,7 +321,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
                   <a
                     href="#projects"
                     data-cv-detect="EXPLORE_WORK | 1.00"
-                    className="brutal-press inline-flex items-center justify-center gap-2 bg-mint hover:bg-mint-hover text-ink border-2 border-ink rounded-none px-6 py-3 font-mono text-mono-md font-bold"
+                    className="brutal-press-mint inline-flex items-center justify-center gap-2 bg-mint hover:bg-mint-hover text-on-mint border-2 border-border rounded-none px-6 py-3 font-mono text-mono-md font-bold"
                   >
                     <span>Explore Projects</span>
                     <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -333,7 +333,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
                     href={SITE_CONTENT.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="brutal-press inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-mint text-ink border-2 border-ink rounded-none px-6 py-3 font-mono text-mono-md font-bold"
+                    className="brutal-press inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-mint text-ink hover:text-on-mint border-2 border-border rounded-none px-6 py-3 font-mono text-mono-md font-bold"
                   >
                     <span>GitHub</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -345,7 +345,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
                     href={SITE_CONTENT.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="brutal-press inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-mint text-ink border-2 border-ink rounded-none px-6 py-3 font-mono text-mono-md font-bold"
+                    className="brutal-press inline-flex items-center justify-center gap-1.5 bg-surface hover:bg-mint text-ink hover:text-on-mint border-2 border-border rounded-none px-6 py-3 font-mono text-mono-md font-bold"
                   >
                     <span>LinkedIn</span>
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -358,9 +358,9 @@ export function HomePage({ heroReady = true }: HomePageProps) {
             <aside
               data-hero-spec
               aria-label="System Specification"
-              className="bg-surface text-ink border-2 border-ink rounded-none shadow-[4px_4px_0_#09090B] flex flex-col"
+              className="bg-surface text-ink border-2 border-border rounded-none shadow-brutal flex flex-col"
             >
-              <div className="bg-surface-muted text-ink border-b-2 border-ink px-4 py-3 flex items-center justify-between gap-2">
+              <div className="bg-surface-muted text-ink border-b-2 border-border px-4 py-3 flex items-center justify-between gap-2">
                 <span className="font-mono text-mono-sm font-bold uppercase">
                   SYSTEM_SPEC
                 </span>
@@ -369,7 +369,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
                 </span>
               </div>
 
-              <dl className="divide-y divide-grid-line m-0">
+              <dl className="divide-y divide-border-subtle m-0">
                 {SITE_CONTENT.systemSpec.map((item) => (
                   <div
                     key={item.label}
@@ -413,7 +413,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
             </h2>
             <div
               data-anim-divider
-              className="mt-4 h-[2px] w-full bg-ink origin-left"
+              className="mt-4 h-[2px] w-full bg-border origin-left"
               aria-hidden="true"
             />
           </div>
@@ -456,20 +456,20 @@ export function HomePage({ heroReady = true }: HomePageProps) {
             </h2>
             <div
               data-anim-divider
-              className="mt-4 h-[2px] w-full bg-ink origin-left"
+              className="mt-4 h-[2px] w-full bg-border origin-left"
               aria-hidden="true"
             />
           </div>
 
           {/* 3-Column Bordered Grid — Crisp Badges, No Skill Bars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 bg-surface border-2 border-ink divide-y-2 md:divide-y-0 md:divide-x-2 divide-ink shadow-[4px_4px_0_#09090B]">
+          <div className="grid grid-cols-1 md:grid-cols-3 bg-surface border-2 border-border divide-y-2 md:divide-y-0 md:divide-x-2 divide-border shadow-brutal">
             {SITE_CONTENT.capabilities.map((group) => (
               <div key={group.index} className="p-6 overflow-hidden">
                 <div
                   data-anim="capability-col"
                   className="flex flex-col gap-6"
                 >
-                  <div className="border-b-2 border-ink pb-3 flex items-center justify-between gap-2">
+                  <div className="border-b-2 border-border pb-3 flex items-center justify-between gap-2">
                     <h3 className="font-headline text-headline-sm text-ink">
                       {group.title}
                     </h3>
@@ -486,7 +486,7 @@ export function HomePage({ heroReady = true }: HomePageProps) {
                     {group.items.map((skill) => (
                       <li
                         key={skill}
-                        className="bg-surface-muted border border-ink px-3 py-1 font-mono text-mono-sm text-ink"
+                        className="bg-surface-muted border border-border-tag px-3 py-1 font-mono text-mono-sm text-ink"
                       >
                         {skill}
                       </li>
