@@ -53,29 +53,16 @@ export function Navbar() {
         <div className="flex items-center gap-3">
           <ThemeToggleButton />
 
-          {SITE_CONTENT.resumeAvailable ? (
-            <a
-              href={SITE_CONTENT.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cv-detect="RESUME_PDF | 1.00"
-              className="brutal-press-mint inline-flex items-center justify-center gap-2 bg-mint hover:bg-mint-hover text-on-mint border-2 border-border rounded-none px-4 py-2 font-mono text-mono-md font-bold"
-            >
-              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Resume</span>
-            </a>
-          ) : (
-            <button
-              type="button"
-              aria-disabled="true"
-              onClick={(event) => event.preventDefault()}
-              className="inline-flex items-center justify-center gap-2 bg-surface-muted text-ink-muted border-2 border-border rounded-none px-3 sm:px-4 py-2 font-mono text-mono-md font-bold cursor-not-allowed"
-            >
-              <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Resume (Soon)</span>
-              <span className="sm:hidden">CV</span>
-            </button>
-          )}
+          <a
+            href={SITE_CONTENT.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cv-detect="RESUME_PDF | 1.00"
+            className="brutal-press-mint inline-flex items-center justify-center gap-2 bg-mint hover:bg-mint-hover text-on-mint border-2 border-border rounded-none px-4 py-2 font-mono text-mono-md font-bold"
+          >
+            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Resume</span>
+          </a>
 
           <button
             type="button"

@@ -104,9 +104,10 @@ export interface SiteContent {
   readonly githubUrl: string;
   readonly linkedinUrl: string;
   readonly youtubeUrl: string;
+  readonly youtubeLabel: string;
+  readonly youtubeTagline: string;
+  readonly youtubeDescription: string;
   readonly instagramUrl: string;
-  /** Flip to `true` once `public/resume.pdf` is added to enable live Resume links */
-  readonly resumeAvailable: boolean;
   readonly resumeUrl: string;
   readonly specRevision: string;
   readonly systemSpec: readonly SystemSpecItem[];
@@ -126,8 +127,11 @@ export const SITE_CONTENT: SiteContent = {
   githubUrl: 'https://github.com/raffa-nugraha',
   linkedinUrl: 'https://www.linkedin.com/in/raffa-nugraha',
   youtubeUrl: 'https://www.youtube.com/channel/UC_4FyltJH9iZ71eD5Xj-dtA',
+  youtubeLabel: 'YOUTUBE // RAFFA NUGRAHA',
+  youtubeTagline: 'AI Tech & Trends Explained',
+  youtubeDescription:
+    'Exploring the latest AI developments, emerging models, and how artificial intelligence is shaping modern tech.',
   instagramUrl: 'https://www.instagram.com/raffa_n13/',
-  resumeAvailable: false,
   resumeUrl: '/resume.pdf',
   specRevision: 'REV 2026.12',
   systemSpec: [
